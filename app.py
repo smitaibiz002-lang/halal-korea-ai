@@ -43,7 +43,7 @@ print('Indexed chunks:',index.ntotal)
 # ONLINE: retrieve and generate using a pretrained instruction model.
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
-model_id='Qwen/Qwen2.5-1.5B-Instruct'
+model_id='Qwen/Qwen2.5-0.5B-Instruct'
 tokenizer=AutoTokenizer.from_pretrained(model_id)
 model=AutoModelForCausalLM.from_pretrained(model_id,torch_dtype='auto').to('cuda' if torch.cuda.is_available() else 'cpu')
 index=faiss.read_index('halal.index')
