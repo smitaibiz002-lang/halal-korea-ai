@@ -1,0 +1,10 @@
+requests
+beautifulsoup4
+pypdf
+sentence-transformers
+faiss-cpu
+numpy
+transformers
+torch
+gradio
+sentencepiece
