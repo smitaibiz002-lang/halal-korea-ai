@@ -59,7 +59,7 @@ def answer(question, history=None):
     with torch.no_grad(): output=model.generate(**inputs,max_new_tokens=220,do_sample=False)
     result=tokenizer.decode(output[0][inputs.input_ids.shape[1]:],skip_special_tokens=True)
     return result+'\n\nRetrieved sources: '+', '.join(c['source'] for c in selected)
-print(answer('How do I ask if food contains pork?'))
+#print(answer('How do I ask if food contains pork?'))
 
 import gradio as gr
 app=gr.ChatInterface(fn=answer,title='Halal Korea AI',description='Educational RAG prototype. Verify halal certification directly. English / 한국어 / O‘zbekcha.',examples=['How do I check halal certification?','돼지고기가 들어 있나요?','Halol mahsulotni qanday tekshiraman?'])
