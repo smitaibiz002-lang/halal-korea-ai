@@ -63,4 +63,9 @@ print(answer('How do I ask if food contains pork?'))
 
 import gradio as gr
 app=gr.ChatInterface(fn=answer,title='Halal Korea AI',description='Educational RAG prototype. Verify halal certification directly. English / 한국어 / O‘zbekcha.',examples=['How do I check halal certification?','돼지고기가 들어 있나요?','Halol mahsulotni qanday tekshiraman?'])
-app.launch(share=True)
+import os
+app.launch(
+    server_name="0.0.0.0",
+    server_port=int(os.environ.get("PORT", "8080")),
+    share=False
+)
